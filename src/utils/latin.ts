@@ -13,7 +13,7 @@ export const NON_ASCII = /[^\0-\x7f]/;
  * The combining diacritical mark blocks (U+0300–036F, U+1AB0–1AFF, U+1DC0–1DFF, U+20D0–20FF, U+FE20–FE2F). Global: only use it with
  * `replace`, which resets its `lastIndex`.
  */
-export const DIACRITICS = /[̀-ͯ᪰-᫿᷀-᷿⃐-⃿︠-︯]/g;
+export const DIACRITICS = /[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]/g;
 
 /** Latin letters without a Unicode decomposition, mapped to their usual ASCII transliteration. */
 const TRANSLITERATIONS: Readonly<Record<string, string>> = {
