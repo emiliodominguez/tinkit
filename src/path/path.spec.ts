@@ -360,12 +360,12 @@ describe('path', function () {
 
 		it('is linear where Node is quadratic (a `..` after a long result)', function () {
 			/**
-			 * The fastest of three runs of normalizePath on the adversarial input with `count` segments, checking its result.
+			 * The fastest of ten runs of normalizePath on the adversarial input with `count` segments, checking its result.
 			 */
 			function time(count: number): number {
 				const path = '//' + 'abcdefgh/'.repeat(count) + 'x/../'.repeat(count);
 				let best = Infinity;
-				for (let run = 0; run < 3; run++) {
+				for (let run = 0; run < 10; run++) {
 					const start = performance.now();
 					expect(normalizePath(path)).toBe('/' + 'abcdefgh/'.repeat(count));
 					best = Math.min(best, performance.now() - start);
