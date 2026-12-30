@@ -976,6 +976,19 @@ function isWalkable(value: unknown): value is Record<string, unknown> {
 }
 
 /**
+ * A copy of a JSON value whose objects all have `Object.prototype`: the `test` operation ignores whether a prototype is `null`.
+ */
+function withOrdinaryPrototypes(value: unknown): unknown {
+	if (Array.isArray(value)) return value.map(withOrdinaryPrototypes);
+	if (typeof value !== 'object' || value === null) return value;
+	return Object.fromEntries(
+		Object.entries(value).map(function ([key, member]) {
+			return [key, withOrdinaryPrototypes(member)];
+		})
+	);
+}
+
+/**
  * A mutable reference implementation of JSON Patch (RFC 6902), applied to a deep copy of the document: it throws on any failure.
  */
 function referenceApply(document: unknown, operations: ReadonlyArray<helpers.JsonPatchOperation>): unknown {
@@ -1062,7 +1075,7 @@ function referenceApply(document: unknown, operations: ReadonlyArray<helpers.Jso
 				add(path, helpers.deepClone(get(parse(operation.from))));
 				break;
 			case 'test':
-				if (!helpers.isEqual(get(path), operation.value)) throw new Error('test');
+				if (!helpers.isEqual(withOrdinaryPrototypes(get(path)), withOrdinaryPrototypes(operation.value))) throw new Error('test');
 				break;
 		}
 	}

@@ -1806,6 +1806,21 @@ describe('normalizeUrl', function () {
 		expect(helpers.tryParseUrl('http://xn--mnchen-3ya.de/')?.href).toBe('http://xn--mnchen-3ya.de/');
 	});
 
+	it('rejects a URL whose serialization the runtime refuses, as some Node 26 releases do', function () {
+		const parse = URL.parse.bind(URL);
+		const spy = jest.spyOn(URL, 'parse').mockImplementation(function (input, base) {
+			return String(input) === 'http://xn--xn--a-9ra/' ? null : parse(input, base);
+		});
+		try {
+			expect(helpers.tryParseUrl('http://éxn--a/')).toBeUndefined();
+			expect(function () {
+				helpers.normalizeUrl('http://éxn--a/');
+			}).toThrow(TypeError);
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
 	it('should not abort the process on a URL that the runtime cannot parse back', function () {
 		// Node 26 parses these to `http://xn--xn--a-9ra/`, which it then rejects, and aborts on the first setter called on them: they are
 		// rejected as invalid there. Runtimes that read the serialization back normalize it.
