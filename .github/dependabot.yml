@@ -18,6 +18,10 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    # fast-check 5 turns every property test async: migrate by hand.
+    ignore:
+      - dependency-name: fast-check
+        update-types: ['version-update:semver-major']
     # Dev dependencies only (the package has no runtime dependencies): batch them to keep the noise down.
     groups:
       dev-dependencies:

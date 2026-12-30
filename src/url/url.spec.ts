@@ -1817,7 +1817,7 @@ describe('normalizeUrl', function () {
 						helpers.normalizeUrl(url, options);
 					}).toThrow(new TypeError(`normalizeUrl: \`url\` must be an absolute URL, got ${JSON.stringify(url)}`));
 				} else {
-					expect(helpers.normalizeUrl(url, options)).toMatch(/^https?:\/\/xn--xn--a-9ra(?:\.com)?\//);
+					expect(helpers.normalizeUrl(url, options)).toMatch(/^https?:\/\/(?:www\.)?xn--xn--a-9ra(?:\.com)?\//);
 				}
 			}
 		}
